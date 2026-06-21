@@ -1,0 +1,122 @@
+{
+  "lessons": [
+    {
+      "id": "beg_pieces",
+      "category": "Beginner",
+      "title": "Piece Movement",
+      "description": "Learn how each chess piece moves across the board. The Rook moves in straight lines, the Bishop diagonally, and the Queen does both.",
+      "fen": "8/8/8/3R4/8/2B5/8/8 w - - 0 1",
+      "goal": "Move the Rook on d5 to d8, and then the Bishop on c3 to g7.",
+      "steps": [
+        {
+          "description": "Move the Rook from d5 to the top edge at d8.",
+          "start_square": "d5",
+          "end_square": "d8",
+          "expected_move": "d5d8"
+        },
+        {
+          "description": "Now move the Bishop on c3 diagonally to g7.",
+          "start_square": "c3",
+          "end_square": "g7",
+          "expected_move": "c3g7"
+        }
+      ]
+    },
+    {
+      "id": "beg_checkmate",
+      "category": "Beginner",
+      "title": "Checkmate Basics",
+      "description": "Checkmate occurs when a king is under attack and has no legal moves to escape. It ends the game immediately.",
+      "fen": "k7/8/1Q6/8/8/8/8/4K3 w - - 0 1",
+      "goal": "Deliver checkmate with the Queen.",
+      "steps": [
+        {
+          "description": "Move the Queen to b7 or c7. Moving the Queen to c7 traps the King completely and checks him with no escape.",
+          "start_square": "b6",
+          "end_square": "c7",
+          "expected_move": "b6c7"
+        }
+      ]
+    },
+    {
+      "id": "beg_castling",
+      "category": "Beginner",
+      "title": "Castling",
+      "description": "Castling is a special move involving the King and the Rook. It helps tuck the King into safety and activate the Rook.",
+      "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+      "goal": "Castle Kingside (Short Castling) as White.",
+      "steps": [
+        {
+          "description": "Move the White King two squares to the right (e1 to g1). The Rook will jump over automatically.",
+          "start_square": "e1",
+          "end_square": "g1",
+          "expected_move": "e1g1"
+        }
+      ]
+    },
+    {
+      "id": "int_fork",
+      "category": "Intermediate",
+      "title": "The Fork",
+      "description": "A fork is a tactical motif where a single piece attacks two or more of the opponent's pieces simultaneously, often resulting in material gain.",
+      "fen": "3r4/pp4pp/8/3Nkp2/8/8/PPP2PPP/4K3 w - - 0 1",
+      "goal": "Find the knight move that forks the Rook and King.",
+      "steps": [
+        {
+          "description": "Move the Knight on d5 to f4 to check the King and attack the Rook on d8 at the same time.",
+          "start_square": "d5",
+          "end_square": "f4",
+          "expected_move": "d5f4"
+        }
+      ]
+    },
+    {
+      "id": "int_pin",
+      "category": "Intermediate",
+      "title": "The Pin",
+      "description": "A pin restricts an opponent's piece from moving because doing so would expose a more valuable piece behind it to capture.",
+      "fen": "3r4/pp3ppk/8/8/1b6/8/PP3PPP/3R2K1 b - - 0 1",
+      "goal": "Utilize the Rook on d8 to create a deadly pin or capture.",
+      "steps": [
+        {
+          "description": "Capture the unprotected White Rook on d1.",
+          "start_square": "d8",
+          "end_square": "d1",
+          "expected_move": "d8d1"
+        }
+      ]
+    },
+    {
+      "id": "adv_pawn_structure",
+      "category": "Advanced",
+      "title": "Isolated Pawns",
+      "description": "An isolated pawn has no friendly pawns on adjacent files. It is a long-term positional weakness because it cannot be defended by other pawns.",
+      "fen": "r1bqk2r/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQkq - 0 7",
+      "goal": "Trade knights to create an isolated or doubled pawn structure for your opponent.",
+      "steps": [
+        {
+          "description": "Capture the black Knight on c6 with your Knight on d4.",
+          "start_square": "d4",
+          "end_square": "c6",
+          "expected_move": "d4c6"
+        }
+      ]
+    },
+    {
+      "id": "mas_gm_endgame",
+      "category": "Master",
+      "title": "Opposition in King Endgames",
+      "description": "Opposition occurs when kings face each other with one square in between. The player not having to move has the opposition, forcing the opponent's king to yield space.",
+      "fen": "8/8/8/4k3/4P3/4K3/8/8 w - - 0 1",
+      "goal": "Defend your extra pawn by taking opposition.",
+      "steps": [
+        {
+          "description": "Move the King to d3 to defend the e4 pawn and control key squares.",
+          "start_square": "e3",
+          "end_square": "d3",
+          "expected_move": "e3d3"
+        }
+      ]
+    }
+  ]
+}

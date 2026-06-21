@@ -1,0 +1,8 @@
+fastapi==0.137.1
+uvicorn==0.49.0
+sqlalchemy==2.0.51
+passlib==1.7.4
+bcrypt==5.0.0
+pyjwt==2.13.0
+python-multipart==0.0.32
+python-chess==1.999

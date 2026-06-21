@@ -1,0 +1,84 @@
+{
+  "puzzles": [
+    {
+      "id": "puz_001",
+      "category": "Mate in 1",
+      "difficulty": "Easy",
+      "rating": 800,
+      "fen": "r1bqkbnr/ppppp2p/2n2p2/6p1/4P3/3P4/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+      "solution": ["d1h5"],
+      "description": "Black has neglected king safety. Find the checkmate in one move.",
+      "hint": "White's Queen can attack the exposed h5 square."
+    },
+    {
+      "id": "puz_002",
+      "category": "Mate in 2",
+      "difficulty": "Medium",
+      "rating": 1200,
+      "fen": "6k1/5ppp/8/8/8/8/5rPP/2R4K w - - 0 1",
+      "solution": ["c1c8", "f2f8", "c8f8"],
+      "description": "White to move. Deliver checkmate in two moves using back rank vulnerability.",
+      "hint": "Check the king on the back rank, then capture the blocking rook."
+    },
+    {
+      "id": "puz_003",
+      "category": "Forks",
+      "difficulty": "Easy",
+      "rating": 900,
+      "fen": "r1b1k2r/ppq2ppp/2n1p3/3p4/2nN4/2PQ2B1/P1P2PPP/R3KB1R w KQkq - 2 12",
+      "solution": ["d3c4", "d5c4", "g3c7"],
+      "description": "White is down material but has a tactical shot. Deflect the black Queen.",
+      "hint": "Analyze the hanging Knight on c4 and the Queen's defenses."
+    },
+    {
+      "id": "puz_004",
+      "category": "Pins",
+      "difficulty": "Easy",
+      "rating": 950,
+      "fen": "r3k2r/ppp2ppp/2n5/1B1p1b2/3Pq3/P1P2N2/2P2PPP/R2Q1RK1 w kq - 0 11",
+      "solution": ["f1e1"],
+      "description": "The black Queen is on the same open file as the white King. Pin it to win it.",
+      "hint": "Align your rook with the opponent's king and queen."
+    },
+    {
+      "id": "puz_005",
+      "category": "Skewers",
+      "difficulty": "Medium",
+      "rating": 1300,
+      "fen": "8/3k4/p7/1p6/1B1b4/P7/1PP3R1/3K3r w - - 1 40",
+      "solution": ["d1e2"],
+      "description": "Evade the check. Move your king to safety so that your rooks can organize an counter-attack.",
+      "hint": "Keep your king active without running into further bishop checks."
+    },
+    {
+      "id": "puz_006",
+      "category": "Endgames",
+      "difficulty": "Medium",
+      "rating": 1400,
+      "fen": "8/8/3k4/1p1p4/pP1P4/P2K4/8/8 w - - 0 1",
+      "solution": ["d3e3", "d6e6", "e3f4"],
+      "description": "Take opposition and guide your king to infiltrate the opponent's territory.",
+      "hint": "Navigate your king around the blocking pawns to the kingside."
+    },
+    {
+      "id": "puz_007",
+      "category": "Mate in 3",
+      "difficulty": "Hard",
+      "rating": 1800,
+      "fen": "r5rk/5p1p/5PpQ/8/8/8/6PP/5R1K w - - 0 1",
+      "solution": ["h6h7", "h8h7", "f1f3", "g6g5", "f3h3"],
+      "description": "White to move. Find a spectacular mate in three by sacrificing a piece.",
+      "hint": "Sacrifice the Queen on h7 to force the black King open, then swing the Rook over."
+    },
+    {
+      "id": "puz_008",
+      "category": "Defensive resources",
+      "difficulty": "Hard",
+      "rating": 1700,
+      "fen": "8/2k5/p7/1P3p2/P4P1p/7P/3K4/8 b - - 0 45",
+      "solution": ["a6b5", "a4b5", "c7b6", "d2c3", "b6b5", "c3d4"],
+      "description": "Black to move. Trade pawns to enter a drawn endgame, stopping white's infiltration.",
+      "hint": "Capture the pawn on b5 to eliminate white's queenside passer."
+    }
+  ]
+}

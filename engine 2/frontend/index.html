@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrandMaster AI Chess Studio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <!-- Main Dashboard Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <h2>GrandMaster AI</h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-tab="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="menu-item" data-tab="play">
+                    <span class="icon">♟️</span> Play vs AI
+                </a>
+                <a href="#" class="menu-item" data-tab="analysis">
+                    <span class="icon">🔍</span> Analysis Board
+                </a>
+                <a href="#" class="menu-item" data-tab="learn">
+                    <span class="icon">📖</span> Learn Center
+                </a>
+                <a href="#" class="menu-item" data-tab="openings">
+                    <span class="icon">🗺️</span> Openings
+                </a>
+                <a href="#" class="menu-item" data-tab="puzzles">
+                    <span class="icon">🧩</span> Puzzle Trainer
+                </a>
+                <a href="#" class="menu-item" data-tab="settings">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+            
+            <!-- Sidebar User Profile Footer -->
+            <div class="sidebar-footer">
+                <div class="user-profile-summary" id="profile-summary">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=grandmaster" alt="Avatar" class="user-avatar" id="sidebar-avatar">
+                    <div class="user-info">
+                        <h4 id="sidebar-username">Guest User</h4>
+                        <p>Rating: <span id="sidebar-rating">1200</span></p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header class="app-header glass-panel">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <div class="user-ratings">
+                        <span class="rating-badge play-badge">⚔️ ELO: <strong id="header-play-rating">1200</strong></span>
+                        <span class="rating-badge puzzle-badge">🧩 Puzzle: <strong id="header-puzzle-rating">1000</strong></span>
+                    </div>
+                    <button class="btn btn-secondary" id="logout-btn" style="display: none;">Logout</button>
+                    <button class="btn btn-primary" id="login-trigger-btn">Login / Register</button>
+                </div>
+            </header>
+            
+            <!-- TAB CONTENT CONTAINER -->
+            <div class="tab-viewport">
+                
+                <!-- 1. DASHBOARD TAB -->
+                <section class="tab-pane active" id="tab-dashboard">
+                    <div class="dashboard-grid">
+                        
+                        <!-- Top Row: Metric Cards -->
+                        <div class="metrics-row">
+                            <div class="metric-card glass-card">
+                                <h3>Games Played</h3>
+                                <div class="value" id="stat-games-played">0</div>
+                                <div class="subtext">Against AI Engine</div>
+                            </div>
+                            <div class="metric-card glass-card">
+                                <h3>Win Rate</h3>
+                                <div class="value" id="stat-win-rate">0%</div>
+                                <div class="subtext">Total Wins / Losses</div>
+                            </div>
+                            <div class="metric-card glass-card">
+                                <h3>Avg Accuracy</h3>
+                                <div class="value" id="stat-accuracy">0%</div>
+                                <div class="subtext">Engine evaluated moves</div>
+                            </div>
+                            <div class="metric-card glass-card">
+                                <h3>Puzzles Solved</h3>
+                                <div class="value" id="stat-puzzles-solved">0</div>
+                                <div class="subtext">Tactical rating: <span id="stat-puzzle-elo">1000</span></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Charts and Lists -->
+                        <div class="dashboard-body">
+                            <!-- Left: Performance Charts -->
+                            <div class="dashboard-charts glass-card">
+                                <h3>Rating Progress</h3>
+                                <div class="chart-container">
+                                    <canvas id="ratingChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Recent Games -->
+                            <div class="recent-games glass-card">
+                                <h3>Recent Games</h3>
+                                <div class="games-list-container" id="recent-games-list">
+                                    <p class="placeholder-text">No games recorded yet. Click "Play vs AI" to start!</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bottom: Opening Statistics -->
+                        <div class="dashboard-openings glass-card">
+                            <h3>My Opening Statistics</h3>
+                            <div class="openings-bar-grid" id="opening-stats-bars">
+                                <!-- Bars will be rendered dynamically -->
+                            </div>
+                        </div>
+                        
+                    </div>
+                </section>
+                
+                <!-- 2. PLAY VS AI TAB -->
+                <section class="tab-pane" id="tab-play">
+                    <div class="play-layout">
+                        <!-- Left Panel: Chessboard -->
+                        <div class="board-column">
+                            <div class="board-header glass-card">
+                                <div class="player-info opponent-profile">
+                                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=ai" alt="AI" class="board-avatar">
+                                    <div>
+                                        <h4 id="opponent-display-name">AI Engine (Level 1)</h4>
+                                        <p>Rating: <span id="opponent-display-elo">400</span> ELO</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="board-wrapper">
+                                <!-- Evaluation Bar -->
+                                <div class="eval-bar-container">
+                                    <div class="eval-bar-fill" id="eval-bar-fill" style="height: 50%;"></div>
+                                    <div class="eval-bar-text" id="eval-bar-text">0.0</div>
+                                </div>
+                                
+                                <!-- The Chessboard Grid -->
+                                <div class="chess-board" id="play-board"></div>
+                            </div>
+                            
+                            <div class="board-footer glass-card">
+                                <div class="player-info user-profile">
+                                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=user" alt="User" class="board-avatar" id="play-player-avatar">
+                                    <div>
+                                        <h4 id="play-player-name">Guest User</h4>
+                                        <p>Rating: <span id="play-player-elo">1200</span> ELO</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel: Game Console -->
+                        <div class="console-column glass-card">
+                            <div class="console-header">
+                                <h3>Engine Controls</h3>
+                                <div class="difficulty-picker">
+                                    <label for="ai-level-select">Level:</label>
+                                    <select id="ai-level-select" class="form-select">
+                                        <option value="1" selected>Level 1 - Beginner (400 ELO)</option>
+                                        <option value="2">Level 2 - Easy (800 ELO)</option>
+                                        <option value="3">Level 3 - Intermediate (1200 ELO)</option>
+                                        <option value="4">Level 4 - Advanced (1600 ELO)</option>
+                                        <option value="5">Level 5 - Expert (2000 ELO)</option>
+                                        <option value="6">Level 6 - Grandmaster (Full Search)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="custom-elo-settings">
+                                <div class="setting-item">
+                                    <label>Thinking Time: <span id="thinking-time-val">1.5</span>s</label>
+                                    <input type="range" id="thinking-time-slider" min="0.5" max="5.0" step="0.5" value="1.5" class="form-slider">
+                                </div>
+                            </div>
+                            
+                            <div class="game-actions">
+                                <button class="btn btn-secondary" id="btn-flip">Flip Board</button>
+                                <button class="btn btn-secondary" id="btn-undo">Undo</button>
+                                <button class="btn btn-secondary" id="btn-redo" disabled>Redo</button>
+                                <button class="btn btn-danger" id="btn-resign">Resign</button>
+                                <button class="btn btn-primary" id="btn-new-game">New Game</button>
+                            </div>
+                            
+                            <!-- Move History -->
+                            <div class="moves-container">
+                                <h4>Move History</h4>
+                                <div class="moves-list" id="play-moves-list">
+                                    <!-- List of moves -->
+                                </div>
+                            </div>
+                            
+                            <!-- Import/Export PGN/FEN -->
+                            <div class="import-export-section">
+                                <div class="input-group">
+                                    <input type="text" id="fen-import-input" placeholder="Paste FEN here..." class="form-input">
+                                    <button class="btn btn-secondary btn-sm" id="btn-import-fen">Load FEN</button>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" id="pgn-import-input" placeholder="Paste PGN here..." class="form-input">
+                                    <button class="btn btn-secondary btn-sm" id="btn-import-pgn">Load PGN</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 3. ANALYSIS BOARD TAB -->
+                <section class="tab-pane" id="tab-analysis">
+                    <div class="play-layout">
+                        <!-- Left Panel: Chessboard -->
+                        <div class="board-column">
+                            <div class="board-wrapper">
+                                <!-- Evaluation Bar -->
+                                <div class="eval-bar-container">
+                                    <div class="eval-bar-fill" id="analysis-eval-bar-fill" style="height: 50%;"></div>
+                                    <div class="eval-bar-text" id="analysis-eval-bar-text">0.0</div>
+                                </div>
+                                <!-- The Chessboard Grid -->
+                                <div class="chess-board" id="analysis-board"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel: Analysis Console -->
+                        <div class="console-column glass-card">
+                            <div class="analysis-tabs">
+                                <button class="analysis-tab-btn active" data-subtab="explorer">Move Explorer</button>
+                                <button class="analysis-tab-btn" data-subtab="postgame">Full Post-Game</button>
+                            </div>
+                            
+                            <!-- SUBTAB 1: POSITION EXPLORER -->
+                            <div class="analysis-subtabactive" id="subtab-explorer">
+                                <div class="position-editor-panel">
+                                    <h4>Position Setup</h4>
+                                    <div class="editor-buttons">
+                                        <button class="btn btn-secondary btn-sm" id="btn-clear-board">Clear Board</button>
+                                        <button class="btn btn-secondary btn-sm" id="btn-reset-pieces">Reset Board</button>
+                                    </div>
+                                    <p class="small-text">Place pieces by selecting them in Settings and clicking squares.</p>
+                                </div>
+                                
+                                <div class="game-actions">
+                                    <button class="btn btn-secondary" id="btn-analysis-flip">Flip Board</button>
+                                    <button class="btn btn-secondary" id="btn-analysis-undo">Undo</button>
+                                    <button class="btn btn-secondary" id="btn-analysis-clear">Reset</button>
+                                </div>
+                                
+                                <div class="moves-container">
+                                    <h4>Popular Continuations</h4>
+                                    <div class="continuations-list" id="explorer-continuations">
+                                        <p class="placeholder-text">Play moves on the board to explore continuations.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- SUBTAB 2: FULL POST-GAME ANALYSIS -->
+                            <div class="analysis-subtab" id="subtab-postgame" style="display: none;">
+                                <div class="pgn-input-box">
+                                    <label for="postgame-pgn-input">Enter PGN of completed game:</label>
+                                    <textarea id="postgame-pgn-input" rows="5" class="form-textarea" placeholder="Paste PGN here..."></textarea>
+                                    <button class="btn btn-primary" id="btn-run-analysis" style="margin-top: 10px; width: 100%;">Analyze Game</button>
+                                </div>
+                                
+                                <div id="analysis-results-container" style="display: none;">
+                                    <div class="accuracy-comparison">
+                                        <div class="accuracy-circle">
+                                            <div class="acc-val" id="analysis-final-accuracy">0%</div>
+                                            <div class="acc-lbl">Accuracy</div>
+                                        </div>
+                                        <div class="coach-explanation" id="analysis-coach-card">
+                                            <h4>Coach Summary</h4>
+                                            <p id="analysis-coach-text">Waiting for analysis...</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="move-details-list" id="analysis-move-breakdown">
+                                        <!-- List of moves and classifications -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 4. LEARN CENTER TAB -->
+                <section class="tab-pane" id="tab-learn">
+                    <div class="learn-grid" id="lessons-catalog-view">
+                        <!-- Beginner Section -->
+                        <div class="learn-section-row">
+                            <h2 class="section-title">Beginner Lessons</h2>
+                            <div class="lessons-cards-container" id="lessons-beginner">
+                                <!-- Cards injected here -->
+                            </div>
+                        </div>
+                        <!-- Intermediate Section -->
+                        <div class="learn-section-row">
+                            <h2 class="section-title">Intermediate Tactics</h2>
+                            <div class="lessons-cards-container" id="lessons-intermediate">
+                                <!-- Cards injected here -->
+                            </div>
+                        </div>
+                        <!-- Advanced & Master Section -->
+                        <div class="learn-section-row">
+                            <h2 class="section-title">Advanced Strategy</h2>
+                            <div class="lessons-cards-container" id="lessons-advanced">
+                                <!-- Cards injected here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lesson Active Screen -->
+                    <div class="play-layout" id="active-lesson-view" style="display: none;">
+                        <div class="board-column">
+                            <button class="btn btn-secondary btn-sm" id="btn-back-to-catalog" style="margin-bottom: 15px;">← Back to Catalog</button>
+                            <div class="chess-board" id="lesson-board"></div>
+                        </div>
+                        <div class="console-column glass-card">
+                            <h2 id="lesson-title">Lesson Title</h2>
+                            <span class="badge" id="lesson-badge-category">Beginner</span>
+                            <div class="lesson-description" id="lesson-text-desc">
+                                Lesson instructions go here.
+                            </div>
+                            
+                            <div class="lesson-progress-box">
+                                <div class="progress-label">Task Progress</div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="lesson-progress-bar" style="width: 0%;"></div>
+                                </div>
+                                <p class="goal-text" id="lesson-goal-text"></p>
+                            </div>
+                            
+                            <div class="lesson-feedback" id="lesson-feedback-alert" style="display: none;">
+                                <!-- Success or error banners -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 5. OPENINGS THEORY TAB -->
+                <section class="tab-pane" id="tab-openings">
+                    <div class="openings-container">
+                        <!-- Sidebar Opening Catalog -->
+                        <div class="openings-sidebar glass-card">
+                            <h3>Chess Openings</h3>
+                            <div class="openings-menu-list" id="openings-list-menu">
+                                <!-- Injected dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- Selected Opening Details -->
+                        <div class="openings-main-pane glass-card">
+                            <div id="opening-details-empty">
+                                <p class="placeholder-text">Select an opening from the menu to inspect strategic ideas, traps, and interactive boards.</p>
+                            </div>
+                            <div id="opening-details-view" style="display: none;">
+                                <h2 id="opening-title-display">Sicilian Defense</h2>
+                                <span class="badge" id="opening-eco-badge">ECO: B20</span>
+                                
+                                <div class="opening-layout-row">
+                                    <div class="opening-details-column">
+                                        <h4>About the Opening</h4>
+                                        <p id="opening-desc-display"></p>
+                                        
+                                        <h4>Strategic Plans</h4>
+                                        <p id="opening-ideas-display"></p>
+                                    </div>
+                                    <div class="opening-board-column">
+                                        <div class="chess-board" id="opening-preview-board"></div>
+                                        <div class="opening-board-controls">
+                                            <button class="btn btn-secondary btn-sm" id="btn-opening-prev">Prev</button>
+                                            <button class="btn btn-secondary btn-sm" id="btn-opening-play">Next</button>
+                                            <button class="btn btn-secondary btn-sm" id="btn-opening-reset">Reset</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="opening-traps-section">
+                                    <h3>Common Traps</h3>
+                                    <div class="traps-list" id="opening-traps-list">
+                                        <!-- Traps dynamically populated -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 6. PUZZLE TRAINER TAB -->
+                <section class="tab-pane" id="tab-puzzles">
+                    <!-- Catalog Puzzles -->
+                    <div id="puzzles-catalog-view">
+                        <div class="puzzles-header glass-card">
+                            <div>
+                                <h2>Tactics Trainer</h2>
+                                <p>Sharpen your tactical vision. Choose a puzzle from below to solve.</p>
+                            </div>
+                            <div class="puzzle-score-badge">
+                                Rating: <strong id="puzzles-user-rating">1000</strong> ELO
+                            </div>
+                        </div>
+                        
+                        <div class="puzzles-catalog-grid" id="puzzles-list-container">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Solve Puzzle screen -->
+                    <div class="play-layout" id="active-puzzle-view" style="display: none;">
+                        <div class="board-column">
+                            <button class="btn btn-secondary btn-sm" id="btn-back-to-puzzles" style="margin-bottom: 15px;">← Back to Tactics</button>
+                            <div class="chess-board" id="puzzle-solve-board"></div>
+                        </div>
+                        
+                        <div class="console-column glass-card">
+                            <h2 id="puzzle-title-display">Tactical Puzzle</h2>
+                            <div class="puzzle-badges">
+                                <span class="badge" id="puzzle-badge-cat">Forks</span>
+                                <span class="badge" id="puzzle-badge-diff">Easy</span>
+                                <span class="badge" id="puzzle-badge-rating">Rating: 900</span>
+                            </div>
+                            
+                            <p class="puzzle-instructions" id="puzzle-desc-text">White to move. Find the winning continuation.</p>
+                            
+                            <div class="puzzle-interaction-box">
+                                <button class="btn btn-secondary" id="btn-puzzle-hint">Get Hint</button>
+                                <p class="hint-text" id="puzzle-hint-text" style="display: none;"></p>
+                            </div>
+                            
+                            <div class="puzzle-status-feedback" id="puzzle-feedback-panel" style="display: none;">
+                                <!-- Success or Error Banner -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 7. SETTINGS TAB -->
+                <section class="tab-pane" id="tab-settings">
+                    <div class="settings-grid">
+                        <div class="settings-card glass-card">
+                            <h3>Board customization</h3>
+                            <div class="form-group">
+                                <label for="setting-board-theme">Board Theme:</label>
+                                <select id="setting-board-theme" class="form-select">
+                                    <option value="classic" selected>Emerald / Beige (Classic)</option>
+                                    <option value="wood">Walnut / Maple (Wood)</option>
+                                    <option value="dark">Charcoal / Silver (Dark)</option>
+                                    <option value="glass">Translucent Frost (Glass)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-piece-theme">Piece Style:</label>
+                                <select id="setting-piece-theme" class="form-select">
+                                    <option value="standard" selected>Cburnett (Neo-Classical)</option>
+                                    <option value="minimal">Minimalist Vectors (Modern)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="setting-sound-toggle" checked> Enable sound effects
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-card glass-card">
+                            <h3>Engine parameters</h3>
+                            <div class="form-group">
+                                <label for="setting-max-depth">Maximum Search Depth:</label>
+                                <select id="setting-max-depth" class="form-select">
+                                    <option value="2">Quick Search (Depth 2)</option>
+                                    <option value="3">Standard (Depth 3)</option>
+                                    <option value="4" selected>Deep (Depth 4)</option>
+                                    <option value="5">Master (Depth 5)</option>
+                                    <option value="6">Grandmaster (Depth 6 - Slow)</option>
+                                </select>
+                            </div>
+                            <p class="info-note">Deeper searches provide stronger computer opponent moves but require longer processing times in Python.</p>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    
+    <!-- AUTHENTICATION MODAL OVERLAY -->
+    <div class="modal-overlay" id="auth-modal" style="display: none;">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" id="btn-close-auth">×</button>
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="auth-login-tab">Sign In</button>
+                <button class="auth-tab-btn" id="auth-register-tab">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" class="form-input" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-input" required minlength="4">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="register-form" style="display: none;">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" class="form-input" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-input" required minlength="4">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+            
+            <div class="auth-feedback" id="auth-feedback-box" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- ChartJS Library for dashboard rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Frontend JS Code Modules -->
+    <script src="js/board.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/openings.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="js/puzzles.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
